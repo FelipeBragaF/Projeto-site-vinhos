@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Braga's wine — Loja Premium</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-grid">
+      <div class="brand">
+        <div class="logo">Braga's <span class="gold">Wine</span></div>
+        <div class="slogan">Seleção premium — entrega cuidadosa</div>
+      </div>
+
+      <nav class="main-nav" aria-label="Navegação principal">
+        <a href="#inicio">Início</a>
+        <a href="#produtos">Vinhos</a>
+        <a href="#pagamento">Pagamento</a>
+        <a href="#suporte">Suporte</a>
+      </nav>
+
+      <div class="tools">
+        <button id="btn-cart" class="icon-btn" aria-label="Abrir carrinho">🛒 <span id="cart-count">0</span></button>
+        <button id="btn-chat" class="btn outline small">Suporte</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <section id="inicio" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <h1>O sabor do luxo em cada taça</h1>
+          <p>Curadoria de rótulos selecionados para paladares exigentes.</p>
+          <a href="#produtos" class="btn primary">Explorar Vinhos</a>
+        </div>
+        <div class="hero-media">
+          <img src="imagens/hero.jpg" alt="Taça de vinho e garrafa" id="hero-img">
+        </div>
+      </div>
+    </section>
+
+    <!-- PRODUTOS -->
+    <section id="produtos" class="section produtos">
+      <div class="container">
+        <h2 class="section-title">Nossa Seleção</h2>
+        <div id="prod-grid" class="grid-produtos" aria-live="polite">
+          <!-- cards gerados via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGAMENTO / CHECKOUT -->
+    <section id="pagamento" class="section pagamento">
+      <div class="container payment-layout">
+        <div class="payment-left">
+          <h2 class="section-title">Finalizar Compra</h2>
+          <form id="form-pagamento" class="card form-card" novalidate>
+            <div class="field"><label>Nome (titular)<input id="pay-name" type="text" required></label></div>
+            <div class="field"><label>E-mail<input id="pay-email" type="email" required></label></div>
+            <div class="field"><label>Número do Cartão<input id="pay-card" type="text" maxlength="19" placeholder="0000 0000 0000 0000" required></label></div>
+            <div class="row">
+              <label>Validade<input id="pay-exp" type="text" maxlength="5" placeholder="MM/AA" required></label>
+              <label>CVV<input id="pay-cvv" type="text" maxlength="4" placeholder="123" required></label>
+            </div>
+            <div class="summary card">
+              <h3>Resumo do Pedido</h3>
+              <div id="checkout-items" class="checkout-items"></div>
+              <div class="checkout-totals">
+                <div>Subtotal: R$ <span id="subtotal">0.00</span></div>
+                <div>Frete: R$ <span id="shipping">0.00</span></div>
+                <div class="total-line">Total: R$ <strong id="checkout-total">0.00</strong></div>
+              </div>
+            </div>
+
+            <div class="actions">
+              <button type="submit" class="btn primary large">Pagar (Simulação)</button>
+            </div>
+          </form>
+        </div>
+
+        <aside class="payment-right">
+          <div class="card order-card">
+            <h3>Carrinho</h3>
+            <div id="cart-preview" class="cart-preview"></div>
+            <div class="order-footer">
+              <div>Total: R$ <strong id="cart-total">0.00</strong></div>
+              <div class="order-actions">
+                <button id="clear-cart" class="btn outline">Limpar Carrinho</button>
+                <button id="go-to-cart" class="btn gold">Ver Carrinho</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="card support-card">
+            <h4>Precisa de ajuda?</h4>
+            <p>Use o chat no canto inferior direito ou preencha o formulário de suporte.</p>
+            <button id="open-support" class="btn outline">Enviar Mensagem</button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SUPORTE -->
+    <section id="suporte" class="section suporte">
+      <div class="container">
+        <h2 class="section-title">Suporte</h2>
+        <form id="form-suporte" class="card form-card" aria-label="Formulário de suporte">
+          <label>Nome<input id="s-name" type="text" required></label>
+          <label>E-mail<input id="s-email" type="email" required></label>
+          <label>Mensagem<textarea id="s-msg" rows="5" required></textarea></label>
+          <div class="actions"><button class="btn primary">Enviar Mensagem</button></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>© <span id="year"></span> Vinheria D'Ouro</div>
+      <div class="small">Desenvolvido por Felipe — Portfólio</div>
+    </div>
+  </footer>
+
+  <!-- CART MODAL -->
+  <div id="cart-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Carrinho">
+    <div class="modal-panel">
+      <header class="modal-header"><h3>Seu Carrinho</h3><button id="close-cart" class="close">✕</button></header>
+      <div class="modal-body" id="cart-items"></div>
+      <footer class="modal-footer">
+        <div>Total: R$ <span id="modal-total">0.00</span></div>
+        <div class="modal-actions">
+          <button id="modal-clear" class="btn outline">Limpar</button>
+          <button id="modal-checkout" class="btn primary">Finalizar</button>
+        </div>
+      </footer>
+    </div>
+  </div>
+
+  <!-- PRODUCT MODAL -->
+  <div id="product-modal" class="modal hidden" role="dialog" aria-modal="true" aria-label="Detalhes do produto">
+    <div class="modal-panel small">
+      <header class="modal-header"><h3 id="pm-title"></h3><button id="pm-close" class="close">✕</button></header>
+      <div class="modal-body" id="pm-body"></div>
+      <footer class="modal-footer"><div class="modal-actions"><button id="pm-add" class="btn gold">Adicionar ao Carrinho</button></div></footer>
+    </div>
+  </div>
+
+  <!-- CHAT -->
+  <div id="chat" class="chat hidden" aria-live="polite">
+    <div class="chat-header">
+      <strong>Suporte</strong>
+      <button id="chat-close" class="close">✕</button>
+    </div>
+    <div class="chat-body" id="chat-body"></div>
+    <div class="chat-input">
+      <input id="chat-input" placeholder="Escreva sua mensagem..." />
+      <button id="chat-send" class="btn gold">Enviar</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
